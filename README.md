@@ -243,10 +243,11 @@ The [Mobile SDKs lifecycle policy](https://www.checkout.com/docs/developer-resou
 
 | Version | Released | Status | Not supported from |
 | --- | --- | --- | --- |
-| `5.1.0` | 2026-11-03 | Supported | Not applicable |
+| `5.2.0` | 2026-12-08 | Supported | Not applicable |
+| `5.1.0` | 2026-11-03 | Maintenance | 2027-03-08 |
 | `5.0.0` | 2026-09-16 | Maintenance | 2027-02-03 |
 | `4.2.0` | 2026-09-03 | Maintenance | 2027-03-16 |
-| `4.1.1` | 2026-03-20 | Maintenance | 2026-12-03 |
+| `4.1.1` | 2026-03-20 | Not supported | 2026-12-03 |
 | `4.1.0` | 2026-01-21 | Not supported | 2026-03-20 |
 | `4.0.0` | 2025-12-12 | Not supported | 2026-04-21 |
 | `3.3.1` down to `0.1.1` | 2022-11-18 to 2025-12-11 | Not supported | Passed |
