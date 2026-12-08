@@ -49,16 +49,16 @@ let package = Package(
             ]),
         .binaryTarget(
         name: "CheckoutCardNetwork",
-        url: "https://github.com/checkout/CheckoutCardManagement-iOS/releases/download/5.1.0/CheckoutCardNetwork.xcframework.zip",
-        checksum: "f75a422e3d373f1d0632939583d5ad98ad17b52bceb741485533272f51b6be94"
+        url: "https://github.com/checkout/CheckoutCardManagement-iOS/releases/download/5.2.0/CheckoutCardNetwork.xcframework.zip",
+        checksum: "0770dd789866463e65658fa0a3691b0f520e30d351d0005f8761855023ebbb96"
     ),
         .binaryTarget(
             name: "CheckoutCardNetworkStub",
             path: "SupportFrameworks/CheckoutCardNetworkStub.xcframework"),
         .binaryTarget(
         name: "CheckoutOOBSDK",
-        url: "https://github.com/checkout/CheckoutCardManagement-iOS/releases/download/5.1.0/CheckoutOOBSDK.xcframework.zip",
-        checksum: "84a0b0e99077103893eb4b1a5012d8b96a5fa22f89cf4a1f47ada0a1fc157903"
+        url: "https://github.com/checkout/CheckoutCardManagement-iOS/releases/download/5.2.0/CheckoutOOBSDK.xcframework.zip",
+        checksum: "37b75707b1b019b3101bf7803fa9a395437cb97f2d494496ebb05e77fb32de70"
     ),
     ]
 )

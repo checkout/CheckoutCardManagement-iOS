@@ -110,6 +110,34 @@ public final class CheckoutCardManager: CardManager {
         logInitialization()
     }
 
+    /// Initializes the Card Manager to send requests to the merchant's subdomain.
+    ///
+    /// Behaves like ``init(designSystem:environment:)``, with requests sent to
+    /// `https://{mssd}.api.checkout.com/issuing/` (or `https://{mssd}.api.sandbox.checkout.com/issuing/`).
+    ///
+    /// - Parameters:
+    ///   - designSystem: The ``CardManagementDesignSystem`` that defines the visual styling
+    ///                   for secure UI components.
+    ///   - environment: The ``CardManagerEnvironment`` specifying which backend to connect to
+    ///                  (`.sandbox` for development/testing or `.production` for live apps).
+    ///   - mssd: The Merchant-Specific Subdomain, e.g. `vkuhvk4v`. `nil`, empty or whitespace only
+    ///           keeps the default host. See [Base URLs](https://api-reference.checkout.com/#section/Base-URLs).
+    ///
+    /// - SeeAlso: ``init(designSystem:environment:)``
+    public init(designSystem: CardManagementDesignSystem, environment: CardManagerEnvironment, mssd: String?) {
+        let eventLogger = CheckoutEventLogger(productName: Constants.productName)
+        let logger = CheckoutLogger(eventLogger: eventLogger)
+        let service = CheckoutCardService(environment: environment.networkEnvironment(), mssd: mssd, logger: logger)
+
+        self.designSystem = designSystem
+        self.cardService = service
+        self.logger = logger
+
+        logger.setupRemoteLogging(environment: environment,
+                                  serviceVersion: type(of: cardService).version)
+        logInitialization()
+    }
+
     internal init(service: CardService,
                   designSystem: CardManagementDesignSystem,
                   logger: CheckoutEventLogging? = nil) {
